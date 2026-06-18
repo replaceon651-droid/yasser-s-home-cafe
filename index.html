@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yasser's Home Café</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Sans+Arabic:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --forest-green: #1a3a2a;
+            --deep-green: #0f2418;
+            --sage-green: #2d5a3d;
+            --walnut: #5c3d2e;
+            --caramel: #8b6f47;
+            --cream: #f5f0e8;
+            --gold: #c9a96e;
+            --dark-bg: #0d1f14;
+            --text-muted: rgba(245, 240, 232, 0.65);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans Arabic', sans-serif;
+            background: var(--dark-bg);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(13, 31, 20, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; right: 0;
+            width: 0; height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(180deg, var(--deep-green) 0%, var(--forest-green) 100%);
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 200px;
+            background: linear-gradient(to top, var(--dark-bg), transparent);
+        }
+
+        .hero-content { max-width: 800px; z-index: 2; }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--cream);
+            line-height: 1.3;
+        }
+
+        .hero h1 span { color: var(--gold); }
+
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: rgba(245, 240, 232, 0.85);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+
+        .scroll-indicator i { color: var(--gold); font-size: 1.5rem; }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: rgba(245, 240, 232, 0.6);
+            margin-bottom: 4rem;
+            font-size: 1rem;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 0 auto 1rem;
+        }
+
+        .menu-section { background: var(--dark-bg); }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .menu-card {
+            background: linear-gradient(145deg, rgba(26, 58, 42, 0.6), rgba(15, 36, 24, 0.8));
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(201, 169, 110, 0.15);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(201, 169, 110, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .menu-card-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .menu-card:hover .menu-card-img { transform: scale(1.05); }
+
+        .menu-card-body { padding: 1.8rem; }
+
+        .menu-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--cream);
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-card-desc {
+            color: rgba(245, 240, 232, 0.7);
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        .menu-card-options {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(201, 169, 110, 0.2);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .option-tag {
+            background: rgba(201, 169, 110, 0.15);
+            color: var(--gold);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .beans-section {
+            background: linear-gradient(180deg, var(--dark-bg) 0%, var(--deep-green) 100%);
+        }
+
+        .beans-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .beans-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .beans-text p {
+            color: rgba(245, 240, 232, 0.8);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .beans-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .beans-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--walnut), var(--caramel));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .beans-circle::before {
+            content: '';
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border: 2px dashed rgba(201, 169, 110, 0.3);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .beans-circle i {
+            font-size: 4rem;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+
+        .beans-circle span {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--cream);
+        }
+
+        footer {
+            background: var(--deep-green);
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            color: rgba(245, 240, 232, 0.6);
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--deep-green);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(201, 169, 110, 0.1);
+            padding-top: 2rem;
+            color: rgba(245, 240, 232, 0.4);
+            font-size: 0.9rem;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+
+        .modal-content {
+            background: linear-gradient(145deg, var(--forest-green), var(--deep-green));
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem; left: 1rem;
+            background: rgba(0,0,0,0.5);
+            border: none;
+            color: var(--cream);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 10;
+        }
+
+        .modal-close:hover { background: rgba(201, 169, 110, 0.3); }
+
+        .modal-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .modal-body { padding: 2rem; }
+
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .modal-desc {
+            color: rgba(245, 240, 232, 0.85);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .modal-option {
+            background: rgba(201, 169, 110, 0.2);
+            color: var(--gold);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--deep-green);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+            .nav-links.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .beans-content { grid-template-columns: 1fr; gap: 2rem; }
+            .menu-grid { grid-template-columns: 1fr; }
+            section { padding: 4rem 1.5rem; }
+        }
+
+        html { scroll-behavior: smooth; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-logo">Yasser's Home Café</div>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#menu">المنيو</a></li>
+            <li><a href="#beans">البن</a></li>
+            <li><a href="#contact">تواصل</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Fresh Coffee. <span>Rich Flavor.</span> Good Vibes.</h1>
+            <p class="hero-tagline">Crafted to make every sip unforgettable</p>
+            <p class="hero-desc">
+                Coffee is more than just a drink — it's a daily ritual, a moment of comfort, and a way to slow down and enjoy the little things. From rich espresso shots to smooth iced lattes, every cup is made to bring flavor, energy, and good vibes to your day.
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+        <div class="section-divider"></div>
+        <h2 class="section-title">قائمة المشروبات</h2>
+        <p class="section-subtitle">Menu</p>
+
+        <div class="menu-grid">
+            <!-- Card 1: Iced Spanish Latte -->
+            <div class="menu-card reveal" onclick="openModal(0)">
+                <img src="https://i.ibb.co/8SVVspZ/IMG-20260618-193636-314.jpg" alt="Iced Spanish Latte" class="menu-card-img">
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Iced Spanish Latte</h3>
+                    <p class="menu-card-desc">A rich double-shot espresso blended with full-fat milk, condensed milk, and ice</p>
+                </div>
+            </div>
+
+            <!-- Card 2: Iced Mocha -->
+            <div class="menu-card reveal" onclick="openModal(1)">
+                <img src="https://i.ibb.co/jPSx2qjd/IMG-20260618-193828-125.jpg" alt="Iced Mocha" class="menu-card-img">
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Iced Mocha</h3>
+                    <p class="menu-card-desc">A rich double-shot espresso blended with chocolate, full-fat milk, and ice</p>
+                </div>
+            </div>
+
+            <!-- Card 3: Iced Caramel Latte -->
+            <div class="menu-card reveal" onclick="openModal(2)">
+                <img src="https://i.ibb.co/39j50Q0t/IMG-20260618-193902-136.jpg" alt="Iced Caramel Latte" class="menu-card-img">
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Iced Caramel Latte</h3>
+                    <p class="menu-card-desc">A rich double-shot espresso blended with caramel sauce, full-fat milk, and ice</p>
+                </div>
+            </div>
+
+            <!-- Card 4: Iced Caramel Macchiato -->
+            <div class="menu-card reveal" onclick="openModal(3)">
+                <img src="https://i.ibb.co/bg3xwZhy/IMG-20260618-193937-894.jpg" alt="Iced Caramel Macchiato" class="menu-card-img">
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Iced Caramel Macchiato</h3>
+                    <p class="menu-card-desc">A rich double-shot espresso blended with vanilla syrup, full-fat milk, ice, and topped with caramel drizzle</p>
+                    <div class="menu-card-options">
+                        <span class="option-tag">Vanilla Syrup</span>
+                        <span class="option-tag">Caramel Drizzle</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Iced Vanilla Latte -->
+            <div class="menu-card reveal" onclick="openModal(4)">
+                <img src="https://i.ibb.co/bg3xwZhy/IMG-20260618-193937-894.jpg" alt="Iced Vanilla Latte" class="menu-card-img">
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Iced Vanilla Latte</h3>
+                    <p class="menu-card-desc">A rich double-shot espresso blended with vanilla syrup, full-fat milk, and ice</p>
+                    <div class="menu-card-options">
+                        <span class="option-tag">Monin Vanilla</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6: Signature Iced Spanish Latte -->
+            <div class="menu-card reveal" onclick="openModal(5)">
+                <img src="https://i.ibb.co/jvy59QJf/IMG-20260618-194137-182.jpg" alt="Signature Iced Spanish Latte" class="menu-card-img">
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Signature Iced Spanish Latte</h3>
+                    <p class="menu-card-desc">A rich double-shot espresso blended with full-fat milk, condensed milk, brown sugar, ice, and a touch of cinnamon</p>
+                    <div class="menu-card-options">
+                        <span class="option-tag">Brown Sugar</span>
+                        <span class="option-tag">Cinnamon</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7: Espresso -->
+            <div class="menu-card reveal" onclick="openModal(6)">
+                <img src="https://i.ibb.co/G4VpXv59/IMG-20260618-194220-698.jpg" alt="Espresso" class="menu-card-img">
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Espresso</h3>
+                    <p class="menu-card-desc">يكون بيها خيارين 1 shot أو double shot</p>
+                    <div class="menu-card-options">
+                        <span class="option-tag">1 Shot</span>
+                        <span class="option-tag">Double Shot</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8: Americano -->
+            <div class="menu-card reveal" onclick="openModal(7)">
+                <img src="https://i.ibb.co/0jW83pxY/IMG-20260618-194220-698.jpg" alt="Americano" class="menu-card-img">
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Americano</h3>
+                    <p class="menu-card-desc">Classic Americano coffee</p>
+                    <div class="menu-card-options">
+                        <span class="option-tag">Iced</span>
+                        <span class="option-tag">Hot</span>
+                        <span class="option-tag">Mild</span>
+                        <span class="option-tag">Strong</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 9: Affogato -->
+            <div class="menu-card reveal" onclick="openModal(8)">
+                <img src="https://i.ibb.co/S77Mk7ND/IMG-20260618-194839-890.jpg" alt="Affogato" class="menu-card-img">
+                <div class="menu-card-body">
+                    <h3 class="menu-card-title">Affogato</h3>
+                    <p class="menu-card-desc">A scoop of rich vanilla ice cream topped with a freshly brewed double-shot espresso. A perfect balance of hot and cold with a smooth, creamy texture and bold coffee flavor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="beans-section" id="beans">
+        <div class="section-divider"></div>
+        <h2 class="section-title">The Beans That I Use</h2>
+        <p class="section-subtitle">Brazilian Coffee Beans</p>
+
+        <div class="beans-content reveal">
+            <div class="beans-text">
+                <h3>Brazilian Coffee Beans</h3>
+                <p>
+                    Brazilian coffee is known for its smooth, balanced flavor and rich aroma. With notes of chocolate, caramel, and roasted nuts, it creates a comforting and full-bodied coffee experience that's perfect for espresso-based drinks.
+                    <br><br>
+                    Carefully grown in the highlands of Brazil, the coffee cherries are handpicked during harvest season, then naturally processed and roasted to bring out their sweet and creamy character in every cup.
+                </p>
+            </div>
+            <div class="beans-visual">
+                <div class="beans-circle">
+                    <i class="fas fa-seedling"></i>
+                    <span>Brazilian<br>Beans</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-logo">Yasser's Home Café</div>
+        <p class="footer-tagline">Fresh Coffee. Rich Flavor. Good Vibes.</p>
+
+        <div class="social-links">
+            <a href="https://www.instagram.com/coffeewithyasser" target="_blank" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://youtube.com/@coffeewithyasser?si=UvORS7SMb6SoZ_Qe" target="_blank" title="YouTube">
+                <i class="fab fa-youtube"></i>
+            </a>
+        </div>
+
+        <div class="footer-bottom">
+            <p>.montader with yasser</p>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <img src="" alt="" class="modal-img" id="modalImg">
+            <div class="modal-body">
+                <h3 class="modal-title" id="modalTitle"></h3>
+                <p class="modal-desc" id="modalDesc"></p>
+                <div class="modal-options" id="modalOptions"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        const menuItems = [
+            { title: 'Iced Spanish Latte', desc: 'A rich double-shot espresso blended with full-fat milk, condensed milk, and ice', img: 'https://i.ibb.co/8SVVspZ/IMG-20260618-193636-314.jpg', options: [] },
+            { title: 'Iced Mocha', desc: 'A rich double-shot espresso blended with chocolate, full-fat milk, and ice', img: 'https://i.ibb.co/jPSx2qjd/IMG-20260618-193828-125.jpg', options: [] },
+            { title: 'Iced Caramel Latte', desc: 'A rich double-shot espresso blended with caramel sauce, full-fat milk, and ice', img: 'https://i.ibb.co/39j50Q0t/IMG-20260618-193902-136.jpg', options: [] },
+            { title: 'Iced Caramel Macchiato', desc: 'A rich double-shot espresso blended with vanilla syrup, full-fat milk, ice, and topped with caramel drizzle', img: 'https://i.ibb.co/bg3xwZhy/IMG-20260618-193937-894.jpg', options: ['Vanilla Syrup', 'Caramel Drizzle'] },
+            { title: 'Iced Vanilla Latte', desc: 'A rich double-shot espresso blended with vanilla syrup, full-fat milk, and ice', img: 'https://i.ibb.co/bg3xwZhy/IMG-20260618-193937-894.jpg', options: ['Monin Vanilla'] },
+            { title: 'Signature Iced Spanish Latte', desc: 'A rich double-shot espresso blended with full-fat milk, condensed milk, brown sugar, ice, and a touch of cinnamon', img: 'https://i.ibb.co/jvy59QJf/IMG-20260618-194137-182.jpg', options: ['Brown Sugar', 'Cinnamon'] },
+            { title: 'Espresso', desc: 'يكون بيها خيارين 1 shot أو double shot', img: 'https://i.ibb.co/G4VpXv59/IMG-20260618-194220-698.jpg', options: ['1 Shot', 'Double Shot'] },
+            { title: 'Americano', desc: 'Classic Americano coffee', img: 'https://i.ibb.co/0jW83pxY/IMG-20260618-194220-698.jpg', options: ['Iced', 'Hot', 'Mild', 'Strong'] },
+            { title: 'Affogato', desc: 'A scoop of rich vanilla ice cream topped with a freshly brewed double-shot espresso. A perfect balance of hot and cold with a smooth, creamy texture and bold coffee flavor.', img: 'https://i.ibb.co/S77Mk7ND/IMG-20260618-194839-890.jpg', options: [] }
+        ];
+
+        function openModal(index) {
+            const item = menuItems[index];
+            document.getElementById('modalImg').src = item.img;
+            document.getElementById('modalImg').alt = item.title;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDesc').textContent = item.desc;
+
+            const optionsContainer = document.getElementById('modalOptions');
+            optionsContainer.innerHTML = '';
+
+            if (item.options.length > 0) {
+                item.options.forEach(opt => {
+                    const span = document.createElement('span');
+                    span.className = 'modal-option';
+                    span.textContent = opt;
+                    optionsContainer.appendChild(span);
+                });
+            }
+
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(e) {
+            if (!e || e.target === document.getElementById('modalOverlay') || e.target.closest('.modal-close')) {
+                document.getElementById('modalOverlay').classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+
+        function revealOnScroll() {
+            revealElements.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const revealPoint = 150;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(13, 31, 20, 0.98)';
+            } else {
+                nav.style.background = 'rgba(13, 31, 20, 0.95)';
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        document.getElementById('navLinks').classList.remove('active');
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
